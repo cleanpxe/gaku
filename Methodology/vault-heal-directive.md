@@ -42,10 +42,10 @@ point-in-time snapshot** — in a way that re-runs cleanly and converges
 
 ## 2. Hard rules (non-destructive guarantees)
 
-1. **Only ever ADD.** Never delete, rewrite, reorder, or reword
+1. **Only add.** Never delete, rewrite, reorder, or reword
    human-authored content. Never strip an existing tag or link.
-2. **All agent-authored content lives ONLY inside managed regions** (§3).
-   Never write a single character outside them.
+2. **Agent-authored content lives only inside managed regions** (§3).
+   Never write outside them.
 3. **Assume version control.** Treat each run as a reviewable commit; surface
    what will change, don't bulk-edit silently.
 4. **Idempotent.** Re-running on an unchanged vault must converge — recompute
@@ -139,16 +139,17 @@ Be **generous**. Link conceptually adjacent notes even with **no** shared tags:
 Each semantic link gets a **3–10 word "why" gloss** so the connection is
 legible and auditable, e.g. `[[Note B]] — applies the diffusion math here`.
 
-- Generosity is bounded by **relevance, not by a count**. When in doubt,
-  include it *with* a rationale.
+- Generosity is bounded by **relevance, not by a count**: include a link when
+  its gloss can name a real connection.
 - Drift control: these live in the managed region (recomputed in place each
   run) and every added link is recorded in the run log (§7).
 
 ### Tags
 
-Where a note's content clearly implies a tag the vault's taxonomy **already
-uses**, add it (additive only). Do not coin new tags unless the existing config
-permits it.
+Tags live in frontmatter, outside the managed region, so heal does not add them
+(§2; `scripts/heal.py` refuses writes outside the block). Where a note's content
+clearly implies a tag the vault's taxonomy already uses, list it under *Open loops*
+in the snapshot (§6) so the student can add it.
 
 ---
 
@@ -170,7 +171,7 @@ WHERE length(file.inlinks) = 0 AND length(file.outlinks) = 0
 
 ## 6. The snapshot — immutable, point-in-time
 
-> **CRITICAL:** the snapshot is **frozen**. Use Dataview to *compute* values
+> The snapshot is **frozen**. Use Dataview to *compute* values
 > during the run, then write **static results** into the file. Do **not** embed
 > live `dataview` / `dataviewjs` / inline-DQL in a snapshot — they would
 > re-render with *future* vault state and destroy the historical record.

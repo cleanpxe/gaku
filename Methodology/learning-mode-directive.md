@@ -11,7 +11,7 @@ status: active
 # Learning Mode Directive
 
 How Claude teaches the student a concept from a specific course — inline, in the
-deep-dive house style — and saves the explanation into the vault on cue. **Auto-
+course notes' house style — and saves the explanation into the vault on cue. **Auto-
 procs** (no slash command): it is `@`-imported by each device's `CLAUDE.md` so it
 loads every session. Idempotent, style-matching, non-destructive to source
 notes. Saves are committed; pushing follows `[git] push` in `gaku.toml` (see §4).
@@ -20,7 +20,7 @@ notes. Saves are committed; pushing follows `[git] push` in `gaku.toml` (see §4
 
 This vault's `.claude/` config, root `CLAUDE.md`, and root `CLAUDE.md` are
 authoritative and win on any conflict. When unsure, prefer the conventions
-already visible in the target course folder and the existing deep-dive notes over
+already visible in the target course folder and its existing concept notes over
 anything written here. This directive never overrides the "never write the student's
 graded coursework" rule — Learning Mode *explains*, it does not *do the
 assignment*.
@@ -45,14 +45,14 @@ explanation with intuition* is clearly what's wanted.
 ## §2 — How to teach (inline, before any write)
 
 Teach in chat first. Keep it conversational until the student gives the save cue (§4).
-Match the voice and shape of the course's existing deep-dive notes:
+Match the voice and shape of the course's existing concept and lecture notes:
 
-1. **Ground in the actual note.** Locate the relevant deep-dive / course note and
+1. **Ground in the actual note.** Locate the relevant concept or lecture note and
    quote the line under discussion, citing `path:line`, so the explanation is
    anchored to the real text, not invented.
 2. **Lead with the scene, math second.** Open with a concrete physical situation
-   and a sticky, *reusable* metaphor (the way these notes use the shower knob, the
-   bell's ring, the cooling coffee cup, the speaker's EQ curve). Symbols come
+   and a sticky, *reusable* metaphor (illustrative, from a controls course: a shower
+   knob, a bell's ring, a cooling coffee cup, a speaker's EQ curve). Symbols come
    *after* the picture is in place. Reuse the metaphor the section already uses
    rather than inventing a competing one.
 3. **Disarm, then derive.** Name the step that looks scary ("don't panic at the
@@ -91,9 +91,9 @@ When the student gives the save cue, insert the explanation into the appropriate
   `%% claude-heal:start … %%` and `%% claude-heal:end %%` is auto-generated and
   marked DO NOT EDIT INSIDE. All insertions go *above* it.
 - **Source notes are immutable.** Notes under `Sources/<CODE>/` are the handbook
-  scrape. Learning Mode writes only into the deep-dive / `Courses/` companion,
+  scrape. Learning Mode writes only into the concept or lecture note under `Courses/`,
   never the source.
-- **No deep-dive note yet?** If the course concept has no companion note to write
+- **No concept note yet?** If the concept has no note under `Courses/` to write
   into, ask the student whether to create one (and where) rather than guessing — do not
   write into the source scrape.
 
@@ -107,9 +107,9 @@ confirmation**:
 
 1. Edit the target note per §3 in matching style.
 2. `git add` **only the note you edited** (never `-A`: the student may have unsaved
-   work elsewhere in the vault) and commit. Message form:
-   `Add <concept> explanation to <course> <note>`
-   (e.g. `Add chain-rule intuition callout to MATH101 Lecture 4`).
+   work elsewhere in the vault) and commit. Message form (root `CLAUDE.md` § Git):
+   `<CODE>: add <concept> explanation to <note>`
+   (e.g. `MATH101: add chain-rule intuition callout to Lecture 4`).
    End the commit body with the trailer:
    `Co-Authored-By: Claude <noreply@anthropic.com>`
 3. **Report the commit.** State the resulting commit hash plainly.

@@ -19,7 +19,7 @@ rewritten.
 |---|---|
 | `Home.md` | Dashboard (Dataview). Start here. |
 | `Inbox/<CODE>/` | Raw drops, gitignored. `<Type> - <title>.md` naming contract → `/ingest-notes` |
-| `Courses/<CODE — Name>/` | `_Overview.md` (the map) + concept notes at root + type-named subfolders (`Lectures/`, `Readings/`, `Homework/`, `Cheat Sheets/`, …) |
+| `Courses/<CODE — Name>/` | `_Overview.md` (the map) + concept notes at root + type-named subfolders (`Lectures/`, `Readings/`, `Homework/`, `Cheat Sheets/`, …). A staged term can sit one level down: `Courses/<group>/<CODE — Name>/` |
 | `Boards/` | Kanban: `Deadlines.md` (all courses) · `Projects.md` (everything else) |
 | `Synthesis/` | Cross-course notes: `Schedule Pinch Points.md`, retrospectives, study guides |
 | `Daily/` | `YYYY-MM-DD.md` |
@@ -83,7 +83,7 @@ new deadlines → `Boards/Deadlines.md` + course `_Overview` · completed tasks 
 
 | Event | Also update |
 |---|---|
-| New course | `Courses/` folder + `_Overview` + `System/index.md` + `Home.md` + `CRITICAL_FACTS` + `People/<Professor>` |
+| New course | `Courses/` folder + `_Overview` + `System/index.md` + `CRITICAL_FACTS` + `People/<Professor>` (`Home.md` is all Dataview and updates itself) |
 | New deadline | `Boards/Deadlines.md` + course `_Overview` Key Dates |
 | Submitted | board → ✅ Done + `_Overview` |
 | Note ingested | concept note(s) + cheat sheet + `_Overview` links |

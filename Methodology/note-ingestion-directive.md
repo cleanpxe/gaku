@@ -119,14 +119,16 @@ a folder, so those get subfolders.
 | `Handout` / `Worksheet` | handout | `Handouts/Handout - <title>.md` | Lecture Note (adapted) | concept *Problem types* |
 | `Note` / `Notes` | topic / concept | `<title>.md` — **course root** | Concept | — (it *is* the concept) |
 
-**Unrecognized keyword → STOP and ask the student** how to route it. Never guess a type.
+**Unrecognized keyword → stop and ask the student** how to route it. Never guess a type.
 Once they answer, propose adding the new keyword to this table.
 
 ## §3 — Course inference
 
-Raw drops live under `Inbox/<COURSE>/…`; match `<COURSE>` to a folder in
-`Courses/<CODE> — <Name>/` by code prefix (e.g. `ENG217` → `ENG217 — Strength of
-Materials`). If no course folder matches, STOP and ask before creating one. For
+Raw drops live under `Inbox/<COURSE>/…`; match `<COURSE>` by code prefix to a course
+folder: `Courses/<CODE> — <Name>/`, or `Courses/<group>/<CODE> — <Name>/` for a term
+staged one level down (the two layouts `scripts/intake.py` scans; e.g. `ENG217` →
+`ENG217 — Strength of Materials`). If no course folder matches, stop and ask before
+creating one. For
 existing in-vault material (§0.5 case 2) the course **is** the containing
 `Courses/<CODE> — <Name>/` folder, and the note's type comes from its filename
 keyword or its frontmatter `type`.
@@ -175,7 +177,7 @@ Derivations are dropped; pragmatic use is kept.
 - Frontmatter: `type: cheat-sheet`, `generated_by: claude-ingest`, `ai-first: true`,
   `course: "[[<CODE> — <Name>]]"`, `exam: <n>`, `status: living`.
 - **Exam assignment:** read the `exam` / `unit` of the matching concept note and the
-  course `_Overview` unit→exam map. If a source maps to no exam, **STOP and ask**.
+  course `_Overview` unit→exam map. If a source maps to no exam, stop and ask.
 
 **One `## <Approach>` subsegment per approach**, ordered by unit. Each subsegment:
 
@@ -237,7 +239,7 @@ For each `Examples` file:
 4. **Cross-link** the archive ↔ concept note ↔ cheat sheet ↔ the relevant
    `Reading - <section>` notes, both ways.
 5. **Exam mapping** — inherit from the concept note's `exam` (same rule as §4A). If a
-   chapter maps to no exam, **STOP and ask**.
+   chapter maps to no exam, stop and ask.
 
 **Idempotency:** archive keyed by `### Example <n>.M`; concept/cheat-sheet entries keyed
 by example ref (`Ex <n>.M`). Re-ingesting **replaces** the matching block/line in place,
@@ -250,7 +252,7 @@ A `Review` drop is the **textbook's own end-of-chapter summary** — a verbatim 
 For each `Review` file:
 
 1. **Archive** → `Courses/<CODE> — <Name>/Reviews/Review - Ch <n>.md` (§1.5), a review note:
-   - Frontmatter: `type: review`, `ai-first: true`, `course`, `chapter`, `sections`, and `exam` / `unit` **inherited from the matching concept note** (same rule as §4A/§4B). If a chapter maps to no exam, **STOP and ask**.
+   - Frontmatter: `type: review`, `ai-first: true`, `course`, `chapter`, `sections`, and `exam` / `unit` **inherited from the matching concept note** (same rule as §4A/§4B). If a chapter maps to no exam, stop and ask.
    - A one-line `## For future Claude` block + (for image-only drops) the `> [!note] Image-only raw note` flag.
    - **Figure pass (vision) — always read the images** (§4 step 3 rules apply). Transcribe the recap **verbatim** under one `### <heading>` per summary section, each embed keeping its italic caption with the boxed formulas.
 2. **Audit the concept note** — read it against the review. Fold in any *genuinely missing* core idea or formula the textbook review stresses; never duplicate, never edit inside `%% claude-heal %%` blocks. The review is the book's authority on "what mattered this chapter."
@@ -290,7 +292,7 @@ A `Homework` / `HW` drop is a **worked-solution problem set** — the student's 
 For each `Homework` / `HW` file:
 
 1. **Archive** → `Courses/<CODE> — <Name>/Homework/Homework - <range>.md` (§1.5) (**one note per assignment**, preserving the set as a unit — it has its own answer table; keep the drop's section-range label, e.g. `14.4-14.6`, `15.2++`):
-   - Frontmatter: `type: problem-set`, `ai-first: true`, `course`, `sections` (the range), and `exam` / `unit` **inherited from the matching concept note(s)**. If the range maps to no exam, **STOP and ask**.
+   - Frontmatter: `type: problem-set`, `ai-first: true`, `course`, `sections` (the range), and `exam` / `unit` **inherited from the matching concept note(s)**. If the range maps to no exam, stop and ask.
    - A one-line `## For future Claude` block.
    - **Figure extraction — always.** Decode every inline base64 / `data:image` figure to `raw_images/Homework-<range>-figNN.png` and rewrite to `![[…]]` embeds; then **vision-read each** and add an italic caption (§4 step 3 rules apply). Never leave base64 in the archive.
    - **Preserve the full worked solutions** verbatim — the authored Given/Find/Solution + multi-part answers + the answer table. (Unlike §4B Examples, which are compressed; homework is already well-written and exam-gold, so keep it whole.)
