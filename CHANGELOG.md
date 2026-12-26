@@ -7,6 +7,8 @@
 - `scripts/intake.py` also finds course overviews one folder down,
   `Courses/<group>/<course>/_Overview.md`, so a next term staged as `Courses/SP27/` gets
   its downloads filed too.
+- CI installs poppler, so the slide-render test runs there instead of being skipped, and
+  uses `actions/checkout@v7` and `actions/setup-python@v7` (Node.js 24).
 
 ## 2.0.0 — 2026-10-25
 

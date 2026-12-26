@@ -6,9 +6,11 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      # pdftoppm, for the slide-render test (skipped without it)
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: python3 -m unittest discover -s tests -v
       - run: python3 scripts/check_vault.py
