@@ -1,5 +1,5 @@
 """Tests for scripts/. Run: python3 -m unittest discover -s tests"""
-import io, json, os, shutil, sys, tempfile, unittest
+import io, json, os, shutil, subprocess, sys, tempfile, unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 
@@ -434,6 +434,54 @@ class TestRename(unittest.TestCase):
         quiet(rename_note.main, ["rename_note.py", old, "Cheat Sheet - MATH101 Exam 1", "--apply", "--vault", str(self.v.root)])
         self.assertEqual((self.v.root / "Synthesis/W.md").read_bytes(),
                          b"[[Sheet]] and [[Cheat Sheet - MATH101 Exam 1]]\r\nend\r\n")
+
+
+class TestOutputEncoding(unittest.TestCase):
+    """Piped output on Windows defaults to cp1252, which has no arrow or placeholder emoji."""
+
+    def setUp(self):
+        self.dl = tempfile.TemporaryDirectory()
+        self.src = tempfile.TemporaryDirectory()
+        self.v = Vault({
+            f"{COURSE}/_Overview.md": (
+                "---\ntype: course\n"
+                f"source-dir: '{self.src.name}'\n"
+                "deck-pattern: 'Lecture (?P<n>\\d+) (?P<title>.+)\\.pdf'\n---\n⬜ [[Chain Rule]]\n"),
+            f"{COURSE}/Chain Rule.md": "---\ntype: concept\n---\nMy words.\n",
+        })
+
+    def tearDown(self):
+        self.v.close(); self.dl.cleanup(); self.src.cleanup()
+
+    def run_script(self, name, *args):
+        script = Path(__file__).resolve().parent.parent / "scripts" / name
+        p = subprocess.run([sys.executable, str(script), *args, "--vault", str(self.v.root)],
+                           capture_output=True, env={**os.environ, "PYTHONUTF8": "0", "PYTHONIOENCODING": "cp1252"})
+        self.assertNotIn(b"UnicodeEncodeError", p.stderr)
+        return p.returncode, p.stdout.decode("utf-8")
+
+    def test_check_vault(self):
+        code, out = self.run_script("check_vault.py", "--strict")
+        self.assertEqual(code, 1)  # the placeholder is a warning, and --strict fails on it
+        self.assertIn("unfilled ⬜ placeholder", out)
+
+    def test_heal(self):
+        self.v.write("props.json", json.dumps(
+            {"blocks": {f"{COURSE}/Chain Rule.md": [["MATH101 — Calculus I/_Overview", "the course map for context"]]}}))
+        code, out = self.run_script("heal.py", "apply", str(self.v.root / "props.json"))
+        self.assertEqual(code, 0, out)
+        self.assertIn("0 → 1", out)
+
+    def test_intake(self):
+        Path(self.dl.name, "Lecture 01 Limits.pdf").write_bytes(tiny_pdf())
+        code, out = self.run_script("intake.py", "--from", self.dl.name)
+        self.assertEqual(code, 0, out)
+        self.assertIn("→ ", out)
+
+    def test_rename_note(self):
+        code, out = self.run_script("rename_note.py", f"{COURSE}/Chain Rule.md", "The Chain Rule")
+        self.assertEqual(code, 0, out)
+        self.assertIn(f"→ {COURSE}/The Chain Rule.md", out)
 
 
 if __name__ == "__main__":

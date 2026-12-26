@@ -10,6 +10,11 @@
 - CI installs poppler, so the slide-render test runs there instead of being skipped, and
   uses `actions/checkout@v7` and `actions/setup-python@v7` (Node.js 24).
 
+**Fixed**
+
+- Scripts no longer crash on Windows when their output is piped (as it is under Claude
+  Code) and contains a character cp1252 lacks, such as `→` or an emoji. Output is always UTF-8.
+
 ## 2.0.0 — 2026-10-25
 
 The template catches up with how a gaku vault is actually used: decks arrive before

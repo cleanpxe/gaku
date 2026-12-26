@@ -49,6 +49,14 @@ def arg_value(argv, flag, default=None):
     return argv[i + 1]
 
 
+def run(main):
+    """Run a script's main() as the process. Output is UTF-8 even when piped: Windows would
+    otherwise use cp1252 there and crash on characters like → and ⬜."""
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="backslashreplace")
+    sys.exit(main(sys.argv))
+
+
 def vault_root(argv=None):
     argv = sys.argv if argv is None else argv
     given = arg_value(argv, "--vault") or os.environ.get("GAKU_VAULT")

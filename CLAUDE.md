@@ -123,8 +123,7 @@ python3 -m unittest discover -s tests -k test_link_forms   # one test, by name
 python3 scripts/check_vault.py                             # lint; --strict also fails on warnings
 ```
 
-On Windows, `python3` is often the Microsoft Store stub: use `py` instead, and set
-`PYTHONUTF8=1` or piped output containing emoji can crash.
+On Windows, `python3` is often the Microsoft Store stub: use `py` instead.
 
 - **Three layers.** `.claude/commands/` are thin triggers that load a directive;
   `Methodology/` holds the judgment; `scripts/` holds the mechanics. Put a rule in its
@@ -134,6 +133,7 @@ On Windows, `python3` is often the Microsoft Store stub: use `py` instead, and s
   offset, so matches in the stripped text can be used to edit the original.
 - **Scripts that rewrite notes** use `read_raw` / `write_raw` (CRLF survives) and are dry
   runs unless given `--apply` (`intake.py`, `rename_note.py`) or `--write` (`heal.py`).
+- **Scripts start through `g.run(main)`**, which makes piped output UTF-8 on Windows too.
 - **Tests build throwaway vaults** with the `Vault` helper; none touch this one.
 - **Keep in step:** a note type → `docs/CUSTOMIZING.md` lists the files, plus the README
   table · a `gaku.toml` key → `DEFAULTS` in `gakulib.py` + `docs/CUSTOMIZING.md` · a trigger
