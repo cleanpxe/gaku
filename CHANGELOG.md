@@ -14,6 +14,7 @@
 
 - Scripts no longer crash on Windows when their output is piped (as it is under Claude
   Code) and contains a character cp1252 lacks, such as `→` or an emoji. Output is always UTF-8.
+- `check_vault.py --strict` no longer counts a `⬜` quoted in backticks as an unfilled blank.
 
 ## 2.0.0 — 2026-10-25
 

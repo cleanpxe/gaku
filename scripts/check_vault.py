@@ -3,7 +3,7 @@
 
 Usage: python3 scripts/check_vault.py [--strict] [--json] [--vault DIR]
   --strict   warnings fail too, and unfilled ⬜ placeholders outside System/ and
-             Templates/ count as warnings
+             Templates/ count as warnings (`⬜` alone in backticks is a mention, not a blank)
   --json     machine-readable findings
 Exit 1 on any error (or any warning under --strict). Read-only.
 
@@ -84,7 +84,7 @@ def lint(root, cfg, strict=False):
             add(rel, 1, "template-syntax", "mustache placeholder — use Templater <% %> syntax")
         if rel.startswith(fm_dirs) and not fm.get("type"):
             add(rel, 1, "missing-frontmatter", "no `type:` in frontmatter")
-        if strict and "⬜" in text and not (rel.startswith("System/") or in_template or is_prose):
+        if strict and "⬜" in text.replace("`⬜`", "") and not (rel.startswith("System/") or in_template or is_prose):
             add(rel, 1, "placeholder", "unfilled ⬜ placeholder")
         if cfg["lint"]["personal_scan"] and Path(rel).name not in ALLOW_PERSONAL:
             for i, ln in enumerate(text.splitlines(), 1):

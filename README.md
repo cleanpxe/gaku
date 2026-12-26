@@ -42,7 +42,7 @@ updates the cheat sheet for the exam it will appear on.
 3. Open `Home.md`. Poke around the demo course, `Courses/MATH101 — Calculus I/`, to see what
    ingestion produces (`docs/examples/` shows what went *in*).
 4. With Claude Code: `cd` into the vault, run `claude`, then `/new-semester`.
-   Without: fill the ⬜ in `System/PROFILE.md` + `System/CRITICAL_FACTS.md`, and create
+   Without: fill the `⬜` in `System/PROFILE.md` + `System/CRITICAL_FACTS.md`, and create
    `Courses/<CODE — Name>/_Overview.md` from the Templater template.
 5. Take notes → `Inbox/<CODE>/<Type> - <title>.md` → `/ingest-notes`.
 

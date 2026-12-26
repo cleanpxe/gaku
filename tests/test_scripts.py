@@ -161,6 +161,14 @@ class TestLint(unittest.TestCase):
         self.v.write("Synthesis/L.md", "[[Chain Rule.md]] [[chain rule.MD]] [[script.py]] [[Data.json]]\n")
         self.assertEqual(cats(self.v.lint()), [])
 
+    def test_quoted_placeholder_is_a_mention(self):
+        self.v.write("Synthesis/Mention.md", "Fill every `⬜` first.\n")
+        self.v.write("Synthesis/Blank.md", "Due: ⬜\n")
+        self.v.write("Synthesis/Blank in code.md", "From `⬜ deck filename.pdf`\n")
+        _, findings = check_vault.lint(self.v.root, self.v.cfg, strict=True)
+        self.assertEqual([f["file"] for f in findings if f["category"] == "placeholder"],
+                         ["Synthesis/Blank in code.md", "Synthesis/Blank.md"])
+
     def test_lint_scope(self):
         self.v.write("Synthesis/Old.md", "[[Nope]]\n")
         self.v.write("gaku.toml", '[lint]\nscope = ["Courses/"]\n')
