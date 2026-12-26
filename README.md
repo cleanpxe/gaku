@@ -133,7 +133,7 @@ Obsidian half stands on its own.
 
 Issues and PRs welcome — especially new note types for disciplines the routing table
 doesn't cover well (labs, studio critiques, case briefs, language drills). Run
-`python3 scripts/check_vault.py` and `python3 -m unittest discover -s tests` before
+`python3 scripts/check_vault.py --strict` and `python3 -m unittest discover -s tests` before
 opening a PR. What's planned: [`docs/ROADMAP-2.0.md`](docs/ROADMAP-2.0.md).
 
 ## License

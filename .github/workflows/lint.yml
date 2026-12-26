@@ -13,4 +13,6 @@ jobs:
       # pdftoppm, for the slide-render test (skipped without it)
       - run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: python3 -m unittest discover -s tests -v
-      - run: python3 scripts/check_vault.py
+      # Strict only in the template repo: a vault made from it gets normal warnings (every course
+      # has an _Overview.md, for one) that shouldn't fail its CI.
+      - run: python3 scripts/check_vault.py ${{ github.repository == 'cleanpxe/gaku' && '--strict' || '' }}

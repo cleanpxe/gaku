@@ -9,6 +9,7 @@
   its downloads filed too.
 - CI installs poppler, so the slide-render test runs there instead of being skipped, and
   uses `actions/checkout@v7` and `actions/setup-python@v7` (Node.js 24).
+- CI lints the template repo with `--strict`; vaults made from it keep the normal lint.
 
 **Fixed**
 

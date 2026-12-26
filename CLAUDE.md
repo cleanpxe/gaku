@@ -120,7 +120,7 @@ For changes to the machinery (`scripts/`, `Methodology/`, `.claude/commands/`) r
 ```
 python3 -m unittest discover -s tests                      # all tests (CI runs this, then the lint)
 python3 -m unittest discover -s tests -k test_link_forms   # one test, by name
-python3 scripts/check_vault.py                             # lint; --strict also fails on warnings
+python3 scripts/check_vault.py --strict                    # lint, warnings fail too (as in this repo's CI)
 ```
 
 On Windows, `python3` is often the Microsoft Store stub: use `py` instead.
