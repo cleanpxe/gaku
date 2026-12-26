@@ -22,7 +22,7 @@ class Vault:
     def write(self, rel, text):
         p = self.root / rel
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(text, encoding="utf-8") if isinstance(text, str) else p.write_bytes(text)
+        p.write_text(text, encoding="utf-8", newline="\n") if isinstance(text, str) else p.write_bytes(text)
 
     def read(self, rel):
         return (self.root / rel).read_text(encoding="utf-8")

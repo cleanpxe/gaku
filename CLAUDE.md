@@ -32,6 +32,7 @@ rewritten.
 | `System/` | `PROFILE.md`, `CRITICAL_FACTS.md`, `index.md`, `log.md` |
 | `raw_images/` | Pasted images and slide renders, referenced by filename (Obsidian's attachment folder) |
 | `scripts/` | The mechanical steps: lint, heal apply, deck intake, rename. Stdlib Python 3.11+ |
+| `tests/` | Tests for `scripts/` (unittest, stdlib only) |
 | `gaku.toml` | Vault settings the scripts and this manual read (push policy, skip dirs, heal scope, intake) |
 | `docs/` | Human documentation for the template |
 
@@ -111,6 +112,33 @@ Mechanical, repeatable steps run through `scripts/`, not hand edits or throwaway
 
 If a run needs a one-off script and the same need comes back, propose adding it to
 `scripts/` (with a test in `tests/`) instead of rewriting it next time.
+
+## Developing the template
+
+For changes to the machinery (`scripts/`, `Methodology/`, `.claude/commands/`) rather than notes.
+
+```
+python3 -m unittest discover -s tests                      # all tests (CI runs this, then the lint)
+python3 -m unittest discover -s tests -k test_link_forms   # one test, by name
+python3 scripts/check_vault.py                             # lint; --strict also fails on warnings
+```
+
+On Windows, `python3` is often the Microsoft Store stub: use `py` instead, and set
+`PYTHONUTF8=1` or piped output containing emoji can crash.
+
+- **Three layers.** `.claude/commands/` are thin triggers that load a directive;
+  `Methodology/` holds the judgment; `scripts/` holds the mechanics. Put a rule in its
+  directive, not in the command.
+- **`gakulib.py` is shared by every script**: config defaults, link resolution (`Index`),
+  code stripping, heal blocks. Don't re-parse links elsewhere. `strip_code` keeps every
+  offset, so matches in the stripped text can be used to edit the original.
+- **Scripts that rewrite notes** use `read_raw` / `write_raw` (CRLF survives) and are dry
+  runs unless given `--apply` (`intake.py`, `rename_note.py`) or `--write` (`heal.py`).
+- **Tests build throwaway vaults** with the `Vault` helper; none touch this one.
+- **Keep in step:** a note type → `docs/CUSTOMIZING.md` lists the files, plus the README
+  table · a `gaku.toml` key → `DEFAULTS` in `gakulib.py` + `docs/CUSTOMIZING.md` · a trigger
+  phrase → the command's `description` + the Phrasebook · any change → `CHANGELOG.md`.
+- The lint's personal-data scan covers docs too: example emails must be `@example.edu`.
 
 ## Conventions
 
